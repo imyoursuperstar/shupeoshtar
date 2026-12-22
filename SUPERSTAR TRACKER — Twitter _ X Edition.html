@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPERSTAR TRACKER — @superstar_tracker • X / Twitter Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (Bold Condensed Wireframe Headers), Inter, Plus Jakarta Sans & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        wireframe: ['Oswald', 'Plus Jakarta Sans', 'sans-serif'],
+                        emblem: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        xBlack: '#000000',
+                        xDim: '#15202b',
+                        xCard: '#16181c',
+                        xBorder: '#2f3336',
+                        xBlue: '#1d9bf0',
+                        xBlueHover: '#1a8cd8',
+                        xGray: '#71767b',
+                        smPink: '#ff4081',
+                        jypBlue: '#1a73e8',
+                        ssOrange: '#ff7b00',
+                        goldStar: '#FFD43B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Twitter / X Theme CSS Variables */
+        :root {
+            --bg-main: #000000;
+            --bg-elevated: #16181c;
+            --bg-hover: #1d1f23;
+            --border-color: #2f3336;
+            --text-primary: #e7e9ea;
+            --text-secondary: #71767b;
+            --header-glass: rgba(0, 0, 0, 0.78);
+        }
+
+        html.theme-dim {
+            --bg-main: #15202b;
+            --bg-elevated: #1e2732;
+            --bg-hover: #253341;
+            --border-color: #38444d;
+            --text-primary: #f7f9f9;
+            --text-secondary: #8b98a5;
+            --header-glass: rgba(21, 32, 43, 0.82);
+        }
+
+        html.theme-light {
+            --bg-main: #ffffff;
+            --bg-elevated: #f7f9f9;
+            --bg-hover: #eff3f4;
+            --border-color: #eff3f4;
+            --text-primary: #0f1419;
+            --text-secondary: #536471;
+            --header-glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .x-surface {
+            background-color: var(--bg-main);
+        }
+        .x-card {
+            background-color: var(--bg-elevated);
+        }
+        .x-hover:hover {
+            background-color: var(--bg-hover);
+        }
+        .x-border {
+            border-color: var(--border-color);
+        }
+        .x-text-primary {
+            color: var(--text-primary);
+        }
+        .x-text-secondary {
+            color: var(--text-secondary);
+        }
+        .x-glass-header {
+            background-color: var(--header-glass);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f3336;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d9bf0;
+        }
+
+        /* ===================================================================== */
+        /* AUTHENTIC SUPERSTAR CARD FRAME STYLES                                 */
+        /* ===================================================================== */
+        .ss-card-frame {
+            position: relative;
+            border-radius: 14px;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.25s ease;
+        }
+        .ss-card-frame:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* NOT OBTAINED YET: True Grey / No Color */
+        .frame-NONE {
+            border: 3px solid #3f4448;
+            background: #16181c;
+            filter: grayscale(100%) brightness(0.75);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.9);
+        }
+        .frame-NONE:hover {
+            filter: grayscale(100%) brightness(0.95);
+            border-color: #1d9bf0;
+        }
+
+        /* C GRADE */
+        .frame-C {
+            border: 3px solid #b45309;
+            background: linear-gradient(145deg, #78350f, #d97706, #78350f);
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+        }
+
+        /* B GRADE */
+        .frame-B {
+            border: 3px solid #94a3b8;
+            background: linear-gradient(145deg, #475569, #cbd5e1, #475569);
+            box-shadow: 0 4px 16px rgba(148, 163, 184, 0.3);
+        }
+
+        /* A GRADE */
+        .frame-A {
+            border: 3px solid #f59e0b;
+            background: linear-gradient(145deg, #b45309, #fde047, #d97706);
+            box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+        }
+
+        /* S GRADE */
+        .frame-S {
+            border: 3px solid #c084fc;
+            background: linear-gradient(135deg, #6b21a8, #d8b4fe, #9333ea, #581c87);
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        /* R GRADE: Ornate Baroque Gold Frame */
+        .frame-R {
+            border: 3.5px solid #ffd700;
+            background: linear-gradient(145deg, #92600a 0%, #ffe875 24%, #d49b1a 50%, #fff199 76%, #8a5808 100%);
+            box-shadow:
+                0 0 0 1px #5c3a04,
+                0 6px 22px rgba(255, 215, 0, 0.38),
+                inset 0 0 8px rgba(255, 248, 200, 0.65);
+        }
+        .frame-R::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1px solid rgba(255, 250, 210, 0.75);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Top-Left Ornate R Emblem */
+        .r-emblem-text {
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffffff 0%, #fff29c 45%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 6px rgba(255, 215, 0, 0.85));
+        }
+
+        /* Popup Entrance Animation */
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-modal {
+            animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-xBlue selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- TWITTER / X STICKY TOP NAVIGATION BAR                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-20 w-full border-b x-border x-glass-header">
+        <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: X / Twitter Brand + Handle -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-xBlue/15 border border-xBlue/30 flex items-center justify-center text-xBlue">
+                    <!-- Chirp / Bird + Sparkle Icon -->
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true">
+                        <path d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.803.162-1.227.162-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <span class="font-display font-extrabold text-sm x-text-primary">SUPERSTAR TRACKER</span>
+                        <!-- Twitter Blue Verified Badge -->
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 text-xBlue fill-current" aria-label="Verified Account">
+                            <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                        </svg>
+                    </div>
+                    <p id="top-summary-text" class="text-[11px] x-text-secondary font-medium">@superstar_dex • 0/0 Cards</p>
+                </div>
+            </div>
+
+            <!-- Right: Twitter Action Pills & Theme Switcher (Lights Out / Dim / Light) -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <!-- Theme Mode Toggle -->
+                <div class="inline-flex items-center rounded-full border x-border p-0.5 x-card" title="Switch Twitter Theme">
+                    <button type="button" onclick="setTwitterTheme('dark')" data-xtheme="dark" class="xtheme-btn px-2 py-1 rounded-full text-[10px] font-bold transition cursor-pointer">Black</button>
+                    <button type="button" onclick="setTwitterTheme('dim')" data-xtheme="dim" class="xtheme-btn px-2 py-1 rounded-full text-[10px] font-bold transition cursor-pointer">Dim</button>
+                    <button type="button" onclick="setTwitterTheme('light')" data-xtheme="light" class="xtheme-btn px-2 py-1 rounded-full text-[10px] font-bold transition cursor-pointer">Light</button>
+                </div>
+
+                <!-- Primary Twitter Blue "Post / + Add" Pill -->
+                <button onclick="openQuickAddChooser()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-xBlue hover:bg-xBlueHover text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                    <i data-lucide="feather" class="w-3.5 h-3.5"></i> + Post
+                </button>
+
+                <button onclick="openSheetsModal()" title="Google Sheets Sync" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full x-card x-hover border x-border text-xs font-bold text-emerald-400 transition cursor-pointer">
+                    <i data-lucide="sheet" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Sheets</span>
+                </button>
+
+                <button onclick="exportJSON()" title="Export JSON" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full x-card x-hover border x-border text-xs font-bold x-text-primary transition cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-xBlue"></i> <span class="hidden sm:inline">Export</span>
+                </button>
+
+                <label title="Import JSON" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full x-card x-hover border x-border text-xs font-bold x-text-primary transition cursor-pointer">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-400"></i> <span class="hidden sm:inline">Import</span>
+                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: MAIN HOME FEED (TWITTER PROFILE + WIREFRAME 3 GAME PILLS)   -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 w-full max-w-2xl mx-auto border-x x-border flex flex-col">
+        <!-- Twitter Profile Banner & Bio Header -->
+        <div class="border-b x-border">
+            <!-- Cover Gradient Banner -->
+            <div class="h-24 sm:h-28 w-full bg-gradient-to-r from-[#ff4081] via-[#1d9bf0] to-[#ff7b00] relative overflow-hidden">
+                <div class="absolute inset-0 bg-black/20"></div>
+                <div class="absolute bottom-2.5 right-4 text-[11px] font-bold text-white/90 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full">
+                    SMTOWN • JYPNATION • STARSHIP
+                </div>
+            </div>
+
+            <!-- Profile Info Section -->
+            <div class="px-4 sm:px-6 pb-4">
+                <div class="flex items-end justify-between -mt-10 sm:-mt-12 mb-3">
+                    <!-- Circular Avatar -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-[var(--bg-main)] bg-gradient-to-tr from-xBlue to-cyan-400 flex items-center justify-center shadow-lg">
+                        <span class="font-wireframe font-bold text-2xl sm:text-3xl text-white tracking-wider">SS★</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="home-wishlist-pill" class="px-3 py-1.5 rounded-full border x-border x-card text-xs font-bold text-amber-400 flex items-center gap-1">
+                            ★ 0 Wishlist
+                        </span>
+                        <button onclick="openQuickAddChooser()" class="px-4 py-1.5 rounded-full border x-border x-hover text-xs font-extrabold x-text-primary transition cursor-pointer">
+                            Edit Collection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display Name & Verified Check -->
+                <div class="flex items-center gap-1.5">
+                    <h1 class="font-wireframe font-bold text-2xl sm:text-3xl tracking-wide x-text-primary uppercase">
+                        SUPERSTAR TRACKER
+                    </h1>
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-xBlue fill-current shrink-0">
+                        <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                    </svg>
+                </div>
+                <p class="text-xs x-text-secondary">@superstar_tracker • Rhythm Game Card Book &amp; Star Clear Log</p>
+
+                <p class="text-xs sm:text-sm x-text-primary mt-2.5 leading-relaxed">
+                    Select a game below to open <span class="text-xBlue font-semibold">#SONGS</span> &amp; <span class="text-xBlue font-semibold">#CARD</span>. Unobtained photocards stay greyscale until collected!
+                </p>
+
+                <!-- Twitter Following / Followers Style Live Counters -->
+                <div class="flex flex-wrap items-center gap-4 mt-3 text-xs">
+                    <div>
+                        <span id="profile-owned-count" class="font-extrabold x-text-primary">0</span>
+                        <span class="x-text-secondary">Cards Obtained</span>
+                    </div>
+                    <div>
+                        <span id="profile-r-count" class="font-extrabold x-text-primary">0</span>
+                        <span class="x-text-secondary">R-Grade Cards</span>
+                    </div>
+                    <div>
+                        <span id="profile-stars-count" class="font-extrabold x-text-primary">0</span>
+                        <span class="x-text-secondary">Song Stars ★</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Twitter Profile Tab Indicator ("Games") -->
+            <div class="grid grid-cols-1 border-t x-border">
+                <div class="py-3 text-center relative font-bold text-xs sm:text-sm x-text-primary">
+                    Pinned Games
+                    <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full bg-xBlue"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pinned Timeline Feed with the 3 Stacked Game Buttons (SM / JYP / STARSHIP) -->
+        <div class="p-4 sm:p-6 flex flex-col items-center">
+            <div class="w-full max-w-md space-y-4">
+                <div class="flex items-center gap-1.5 text-xs font-bold x-text-secondary px-1">
+                    <i data-lucide="pin" class="w-3.5 h-3.5 text-xBlue"></i>
+                    <span>Pinned Games — Tap to open popup</span>
+                </div>
+
+                <!-- SM BUTTON (HOT PINK #ff4081) -->
+                <button
+                    type="button"
+                    onclick="openGameHubPopup('SMTOWN')"
+                    class="group w-full py-6 px-6 rounded-3xl bg-[#ff4081] hover:bg-[#ff5690] active:scale-[0.98] text-white shadow-lg shadow-[#ff4081]/20 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer relative overflow-hidden"
+                >
+                    <span class="font-wireframe font-bold text-3xl sm:text-4xl tracking-wider uppercase">SM</span>
+                    <span id="home-sm-stats" class="text-xs font-semibold text-pink-100/95 mt-1">
+                        0 Songs • 0/0 Cards
+                    </span>
+                </button>
+
+                <!-- JYP BUTTON (ROYAL BLUE #1a73e8) -->
+                <button
+                    type="button"
+                    onclick="openGameHubPopup('JYPNATION')"
+                    class="group w-full py-6 px-6 rounded-3xl bg-[#1a73e8] hover:bg-[#2b82f5] active:scale-[0.98] text-white shadow-lg shadow-[#1a73e8]/20 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer relative overflow-hidden"
+                >
+                    <span class="font-wireframe font-bold text-3xl sm:text-4xl tracking-wider uppercase">JYP</span>
+                    <span id="home-jyp-stats" class="text-xs font-semibold text-blue-100/95 mt-1">
+                        0 Songs • 0/0 Cards
+                    </span>
+                </button>
+
+                <!-- STARSHIP BUTTON (VIBRANT ORANGE #ff7b00) -->
+                <button
+                    type="button"
+                    onclick="openGameHubPopup('STARSHIP')"
+                    class="group w-full py-6 px-6 rounded-3xl bg-[#ff7b00] hover:bg-[#ff8a1f] active:scale-[0.98] text-white shadow-lg shadow-[#ff7b00]/20 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer relative overflow-hidden"
+                >
+                    <span class="font-wireframe font-bold text-3xl sm:text-4xl tracking-wider uppercase">STARSHIP</span>
+                    <span id="home-ss-stats" class="text-xs font-semibold text-orange-100/95 mt-1">
+                        0 Songs • 0/0 Cards
+                    </span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 text-center text-[11px] x-text-secondary border-t x-border">
+        SUPERSTAR TRACKER • X / Twitter Edition • LocalStorage + Google Sheets Sync
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP 1: GAME HUB POPUP (SM / JYP / STARSHIP -> SONGS / CARD)         -->
+    <!-- ===================================================================== -->
+    <div id="game-hub-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'game-hub-modal', closeGameHubPopup)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl flex flex-col items-center space-y-6 relative" onclick="event.stopPropagation()">
+            <!-- Twitter Modal Top Close Circle -->
+            <button onclick="closeGameHubPopup()" title="Close" class="absolute top-4 right-4 p-2 rounded-full x-hover x-text-primary transition cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Top Game Banner Pill (Matches Wireframe SM / JYP / STARSHIP Header Box) -->
+            <div id="hub-game-banner" class="w-full py-5 px-6 rounded-3xl bg-[#ff4081] text-white text-center shadow-lg mt-3">
+                <h2 id="hub-game-title" class="font-wireframe font-bold text-3xl sm:text-4xl tracking-wider uppercase">SM</h2>
+                <p id="hub-game-subtitle" class="text-xs font-semibold text-white/90 mt-1">SUPERSTAR SMTOWN</p>
+            </div>
+
+            <!-- Two Big Bold Pill Buttons Stacked in the Center: SONGS & CARD -->
+            <div class="w-full flex flex-col gap-4 pt-1">
+                <!-- SONGS PILL BUTTON -->
+                <button
+                    type="button"
+                    onclick="openSongsPopup()"
+                    class="w-full py-5 px-6 rounded-full bg-[#0f1419] hover:bg-[#1d1f23] border-2 border-[#2f3336] hover:border-xBlue active:scale-[0.98] text-white shadow-xl transition-all duration-200 flex flex-col items-center justify-center cursor-pointer group"
+                >
+                    <span class="font-wireframe font-bold text-3xl tracking-wider uppercase group-hover:text-xBlue transition">SONGS</span>
+                    <span id="hub-songs-count" class="text-xs text-[#71767b] mt-0.5">0 Songs • 0/0 Stars</span>
+                </button>
+
+                <!-- CARD PILL BUTTON -->
+                <button
+                    type="button"
+                    onclick="openCardPopup()"
+                    class="w-full py-5 px-6 rounded-full bg-[#0f1419] hover:bg-[#1d1f23] border-2 border-[#2f3336] hover:border-xBlue active:scale-[0.98] text-white shadow-xl transition-all duration-200 flex flex-col items-center justify-center cursor-pointer group"
+                >
+                    <span class="font-wireframe font-bold text-3xl tracking-wider uppercase group-hover:text-xBlue transition">CARD</span>
+                    <span id="hub-cards-count" class="text-xs text-[#71767b] mt-0.5">0 / 0 Cards Obtained</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP 2A: SONGS POPUP (DIFFICULTY FILTER/SORTER + STARS BY ARTIST)    -->
+    <!-- ===================================================================== -->
+    <div id="songs-popup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-5" onclick="handleBackdropClick(event, 'songs-popup-modal', closeSongsPopup)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Top Header with Back Arrow + Black SONGS Pill + Post Song -->
+            <div class="p-4 sm:p-5 border-b x-border x-glass-header space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="closeSongsPopup()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full x-hover x-text-primary text-xs font-bold transition cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                    </button>
+
+                    <!-- Pill Header -->
+                    <div class="px-8 py-2 rounded-full bg-[#0f1419] border border-[#2f3336] shadow-md flex items-center gap-2.5">
+                        <span id="songs-modal-game-dot" class="w-2.5 h-2.5 rounded-full bg-[#ff4081]"></span>
+                        <h2 class="font-wireframe font-bold text-2xl sm:text-3xl tracking-wider text-white uppercase">SONGS</h2>
+                    </div>
+
+                    <button onclick="openAddSongModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i> + Add Song
+                    </button>
+                </div>
+
+                <!-- Twitter Tab-Style Difficulty Filter & Sorter Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <!-- Filter by Difficulty (All, Easy, Medium, Hard) -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="setSongDifficultyFilter('ALL')" data-sdiff="ALL" class="sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">All</button>
+                        <button onclick="setSongDifficultyFilter('EASY')" data-sdiff="EASY" class="sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">Easy <span class="text-goldStar">★</span></button>
+                        <button onclick="setSongDifficultyFilter('MEDIUM')" data-sdiff="MEDIUM" class="sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">Medium <span class="text-goldStar">★★</span></button>
+                        <button onclick="setSongDifficultyFilter('HARD')" data-sdiff="HARD" class="sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">Hard <span class="text-goldStar">★★★</span></button>
+                    </div>
+
+                    <!-- Star Status Filter + Sorter + Search -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="song-status-filter" onchange="renderSongsList()" class="x-card border x-border focus:border-xBlue focus:outline-none rounded-full px-3 py-1.5 text-xs font-semibold x-text-primary cursor-pointer">
+                            <option value="ALL">All Star Status</option>
+                            <option value="CLEARED">3★ Cleared</option>
+                            <option value="INCOMPLETE">Incomplete (&lt; 3★)</option>
+                            <option value="UNPLAYED">Unplayed (0★)</option>
+                        </select>
+
+                        <select id="song-sort-select" onchange="renderSongsList()" class="x-card border x-border focus:border-xBlue focus:outline-none rounded-full px-3 py-1.5 text-xs font-semibold x-text-primary cursor-pointer">
+                            <option value="ARTIST_AZ">Sort: Artist A–Z</option>
+                            <option value="MOST_STARS">Sort: Most Stars</option>
+                            <option value="LEAST_STARS">Sort: Least Stars</option>
+                        </select>
+
+                        <div class="relative flex-1 sm:w-44">
+                            <i data-lucide="search" class="w-3.5 h-3.5 x-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="song-search-input"
+                                oninput="renderSongsList()"
+                                placeholder="Search X songs..."
+                                class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-full pl-9 pr-3.5 py-1.5 text-xs x-text-primary placeholder-[#71767b]"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Songs Categorised by Artist Timeline Feed -->
+            <div id="songs-list-container" class="divide-y x-border overflow-y-auto flex-1">
+                <!-- Categorised Artist Tweet Cards rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POPUP 2B: CARD POPUP (CARD SHOWS BY ARTIST THEME + GREYSCALE MISSING) -->
+    <!-- ===================================================================== -->
+    <div id="card-popup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-5" onclick="handleBackdropClick(event, 'card-popup-modal', closeCardPopup)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Top Header with Back Arrow + Black CARD Pill + Add Theme -->
+            <div class="p-4 sm:p-5 border-b x-border x-glass-header space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="closeCardPopup()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full x-hover x-text-primary text-xs font-bold transition cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                    </button>
+
+                    <!-- Pill Header -->
+                    <div class="px-8 py-2 rounded-full bg-[#0f1419] border border-[#2f3336] shadow-md flex items-center gap-2.5">
+                        <span id="cards-modal-game-dot" class="w-2.5 h-2.5 rounded-full bg-[#ff4081]"></span>
+                        <h2 class="font-wireframe font-bold text-2xl sm:text-3xl tracking-wider text-white uppercase">CARD</h2>
+                    </div>
+
+                    <button onclick="openAddThemeModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-extrabold text-xs shadow-sm transition cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i> + Add Theme
+                    </button>
+                </div>
+
+                <!-- Artist Pills + Dropdown + Wishlist/Status Filter + Search -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                        <!-- Horizontal Artist Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="card-artist-pills">
+                            <!-- Artist Filter Pills rendered dynamically -->
+                        </div>
+
+                        <!-- Artist Dropdown + Status Filter + Search -->
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <select id="card-artist-select" onchange="setCardArtistFilter(this.value)" class="x-card border x-border focus:border-xBlue focus:outline-none rounded-full px-3 py-1.5 text-xs font-semibold x-text-primary cursor-pointer">
+                                <option value="ALL">All Artists</option>
+                            </select>
+
+                            <select id="card-theme-status-filter" onchange="renderCardThemesList()" class="x-card border x-border focus:border-xBlue focus:outline-none rounded-full px-3 py-1.5 text-xs font-semibold x-text-primary cursor-pointer">
+                                <option value="ALL">All Themes</option>
+                                <option value="INCOMPLETE">Incomplete (Grey Slots)</option>
+                                <option value="COMPLETED">Completed Themes</option>
+                                <option value="WISHLIST">★ Wishlist Only</option>
+                            </select>
+
+                            <div class="relative w-40 sm:w-48">
+                                <i data-lucide="search" class="w-3.5 h-3.5 x-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input
+                                    type="text"
+                                    id="card-search-input"
+                                    oninput="renderCardThemesList()"
+                                    placeholder="Search theme/member..."
+                                    class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-full pl-9 pr-3.5 py-1.5 text-xs x-text-primary placeholder-[#71767b]"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] x-text-secondary">
+                        <span id="card-popup-summary" class="font-semibold">0 / 0 Cards Obtained</span>
+                        <span>Grey / No Color = Not obtained yet • Tap <strong class="text-xBlue">+ / ✓</strong> to quick toggle or tap card to edit Grade, R-Level &amp; <strong class="text-amber-400">★ Wishlist</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Shows by Artist Theme Timeline Feed -->
+            <div id="card-themes-container" class="divide-y x-border overflow-y-auto flex-1">
+                <!-- Artist Theme Tweet Cards rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3A: CARD DETAIL, R-LEVEL & WISHLIST EDITOR MODAL (z-50)         -->
+    <!-- ===================================================================== -->
+    <div id="card-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'card-editor-modal', closeCardEditorModal)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="modal-card-game-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-xBlue/15 text-xBlue">SM</span>
+                        <span id="modal-card-theme" class="text-xs x-text-secondary">SUHO — SELF PORTRAIT</span>
+                    </div>
+                    <h3 id="modal-card-member" class="text-xl font-display font-extrabold x-text-primary mt-1">Vocal</h3>
+                </div>
+                <button onclick="closeCardEditorModal()" class="p-2 rounded-full x-hover x-text-secondary transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Grade Selector Grid -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider x-text-secondary mb-2">Card Status / Grade</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectEditorGrade('NONE')" data-grade-opt="NONE" class="grade-opt-btn py-2.5 rounded-2xl border x-border text-xs font-bold x-text-secondary hover:border-xBlue transition cursor-pointer">Grey (Unobtained)</button>
+                    <button type="button" onclick="selectEditorGrade('C')" data-grade-opt="C" class="grade-opt-btn py-2.5 rounded-2xl border border-amber-700/70 text-xs font-bold text-amber-500 hover:bg-amber-700/15 transition cursor-pointer">C Grade</button>
+                    <button type="button" onclick="selectEditorGrade('B')" data-grade-opt="B" class="grade-opt-btn py-2.5 rounded-2xl border border-slate-400/60 text-xs font-bold text-slate-300 hover:bg-slate-400/15 transition cursor-pointer">B Grade</button>
+                    <button type="button" onclick="selectEditorGrade('A')" data-grade-opt="A" class="grade-opt-btn py-2.5 rounded-2xl border border-yellow-400/60 text-xs font-bold text-yellow-400 hover:bg-yellow-400/15 transition cursor-pointer">A Grade</button>
+                    <button type="button" onclick="selectEditorGrade('S')" data-grade-opt="S" class="grade-opt-btn py-2.5 rounded-2xl border border-purple-400/60 text-xs font-bold text-purple-400 hover:bg-purple-400/15 transition cursor-pointer">S Grade</button>
+                    <button type="button" onclick="selectEditorGrade('R')" data-grade-opt="R" class="grade-opt-btn py-2.5 rounded-2xl border border-amber-300 text-xs font-extrabold text-amber-400 hover:bg-amber-400/15 transition cursor-pointer">R Grade ★</button>
+                </div>
+            </div>
+
+            <!-- R-Level Slider & Input -->
+            <div id="r-level-section" class="hidden x-card border border-amber-400/35 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label for="editor-r-level" class="text-xs font-bold text-amber-400">R-Card Level (R1 – R99)</label>
+                    <span id="r-level-display" class="text-sm font-display font-extrabold text-amber-400">R1</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="range" id="editor-r-slider" min="1" max="99" value="1" oninput="syncRLevelInput(this.value)" class="flex-1 accent-xBlue cursor-pointer">
+                    <input type="number" id="editor-r-level" min="1" max="99" value="1" oninput="syncRLevelInput(this.value)" class="w-16 x-surface border x-border rounded-xl px-2 py-1 text-center text-sm font-bold x-text-primary focus:border-xBlue focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Wishlist Star Toggle -->
+            <div class="flex items-center justify-between x-card border x-border rounded-2xl px-3.5 py-2.5">
+                <div>
+                    <p class="text-xs font-bold x-text-primary">★ Wishlist Card</p>
+                    <p class="text-[11px] x-text-secondary">Bookmark missing or chase cards</p>
+                </div>
+                <button type="button" id="editor-wishlist-btn" onclick="toggleEditorWishlist()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition cursor-pointer">
+                    ☆ Add to Wishlist
+                </button>
+            </div>
+
+            <!-- Photocard Image URL -->
+            <div>
+                <label for="editor-image-url" class="block text-xs font-bold uppercase tracking-wider x-text-secondary mb-1.5">Photocard Image URL (Optional)</label>
+                <input type="url" id="editor-image-url" placeholder="https://..." class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-xs x-text-primary placeholder-[#71767b]">
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeCardEditorModal()" class="px-4 py-2 rounded-full x-card x-hover text-xs font-bold x-text-primary transition cursor-pointer">Cancel</button>
+                <button type="button" onclick="saveCardEditor()" class="px-5 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-xs font-extrabold text-white shadow-sm transition cursor-pointer">Save Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3B: ADD / EDIT THEME MODAL (z-50)                               -->
+    <!-- ===================================================================== -->
+    <div id="theme-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'theme-modal', closeThemeModal)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 id="theme-modal-title" class="text-lg font-display font-extrabold x-text-primary">+ Add Artist Theme</h3>
+                <button onclick="closeThemeModal()" class="p-2 rounded-full x-hover x-text-secondary transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="theme-form" onsubmit="handleSaveTheme(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-theme-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold x-text-secondary mb-1">Game *</label>
+                        <select id="theme-game" required class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary">
+                            <option value="SMTOWN">SM</option>
+                            <option value="JYPNATION">JYP</option>
+                            <option value="STARSHIP">STARSHIP</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold x-text-secondary mb-1">Theme Type *</label>
+                        <select id="theme-type" required class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary">
+                            <option value="LIMITED">Limited Edition (LE)</option>
+                            <option value="NORMAL">Normal Theme</option>
+                            <option value="EVENT">Event / Anniversary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold x-text-secondary mb-1">Artist / Group *</label>
+                        <input type="text" id="theme-group" required placeholder="e.g. SUHO, aespa, Stray Kids, IVE" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary placeholder-[#71767b]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold x-text-secondary mb-1">Theme Name *</label>
+                        <input type="text" id="theme-name" required placeholder="e.g. SELF PORTRAIT, Whiplash" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary placeholder-[#71767b]">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold x-text-secondary">Card Slots / Members (Comma-separated) *</label>
+                        <button type="button" onclick="applySoloistPreset()" class="text-[11px] font-bold text-xBlue hover:underline bg-xBlue/10 border border-xBlue/30 px-2.5 py-0.5 rounded-full transition cursor-pointer">
+                            + Soloist (Vocal, Dance, Rhythm)
+                        </button>
+                    </div>
+                    <input type="text" id="theme-members" required placeholder="e.g. Vocal, Dance, Rhythm" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary placeholder-[#71767b]">
+                </div>
+
+                <div id="initial-grade-wrapper">
+                    <label class="block text-xs font-bold x-text-secondary mb-1">Starting Card Status</label>
+                    <select id="theme-initial-grade" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary">
+                        <option value="NONE">Grey / No Color (Not Obtained Yet)</option>
+                        <option value="R">All Obtained (R1)</option>
+                        <option value="S">All Obtained (S)</option>
+                        <option value="A">All Obtained (A)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t x-border">
+                    <button type="button" onclick="closeThemeModal()" class="px-4 py-2 rounded-full x-card x-hover text-xs font-bold x-text-primary transition cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-xs font-extrabold text-white shadow-sm transition cursor-pointer">Post Theme</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3C: ADD SONG MODAL (z-50)                                       -->
+    <!-- ===================================================================== -->
+    <div id="song-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'song-modal', closeSongModal)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-display font-extrabold x-text-primary">+ Add Song</h3>
+                <button onclick="closeSongModal()" class="p-2 rounded-full x-hover x-text-secondary transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveSong(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold x-text-secondary mb-1">Game *</label>
+                    <select id="song-game" required class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary">
+                        <option value="SMTOWN">SM</option>
+                        <option value="JYPNATION">JYP</option>
+                        <option value="STARSHIP">STARSHIP</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold x-text-secondary mb-1">Artist *</label>
+                    <input type="text" id="song-artist" required placeholder="e.g. SUHO, aespa, Stray Kids, IVE" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary placeholder-[#71767b]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold x-text-secondary mb-1">Song Title *</label>
+                    <input type="text" id="song-title" required placeholder="e.g. Let's Love, Whiplash, HEYA" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2 text-sm x-text-primary placeholder-[#71767b]">
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div>
+                        <label class="block text-[11px] font-bold x-text-secondary mb-1">Easy Stars</label>
+                        <select id="song-easy-stars" class="w-full x-card border x-border rounded-2xl px-2.5 py-1.5 text-xs x-text-primary">
+                            <option value="0">0 ★</option>
+                            <option value="1">1 ★</option>
+                            <option value="2">2 ★★</option>
+                            <option value="3" selected>3 ★★★</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold x-text-secondary mb-1">Medium Stars</label>
+                        <select id="song-medium-stars" class="w-full x-card border x-border rounded-2xl px-2.5 py-1.5 text-xs x-text-primary">
+                            <option value="0">0 ★</option>
+                            <option value="1">1 ★</option>
+                            <option value="2">2 ★★</option>
+                            <option value="3" selected>3 ★★★</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold x-text-secondary mb-1">Hard Stars</label>
+                        <select id="song-hard-stars" class="w-full x-card border x-border rounded-2xl px-2.5 py-1.5 text-xs x-text-primary">
+                            <option value="0" selected>0 ★</option>
+                            <option value="1">1 ★</option>
+                            <option value="2">2 ★★</option>
+                            <option value="3">3 ★★★</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t x-border">
+                    <button type="button" onclick="closeSongModal()" class="px-4 py-2 rounded-full x-card x-hover text-xs font-bold x-text-primary transition cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-xs font-extrabold text-white shadow-sm transition cursor-pointer">Post Song</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3D: QUICK POST / ADD DATA CHOOSER (FROM TOP BAR "+ POST")       -->
+    <!-- ===================================================================== -->
+    <div id="quick-add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'quick-add-modal', closeQuickAddChooser)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-display font-extrabold x-text-primary">New Post to Tracker</h3>
+                <button onclick="closeQuickAddChooser()" class="p-2 rounded-full x-hover x-text-secondary transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs x-text-secondary">Choose what you want to add to your SUPERSTAR TRACKER:</p>
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="closeQuickAddChooser(); openAddThemeModal();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl x-card x-hover border x-border text-left transition cursor-pointer">
+                    <div>
+                        <p class="text-xs font-extrabold text-xBlue">+ Add Artist &amp; Card Theme</p>
+                        <p class="text-[11px] x-text-secondary">Add a new soloist or group theme to #CARD</p>
+                    </div>
+                    <i data-lucide="layers" class="w-4 h-4 text-xBlue"></i>
+                </button>
+                <button onclick="closeQuickAddChooser(); openAddSongModal();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl x-card x-hover border x-border text-left transition cursor-pointer">
+                    <div>
+                        <p class="text-xs font-extrabold text-goldStar">+ Add Song &amp; Difficulty Stars</p>
+                        <p class="text-[11px] x-text-secondary">Track Easy, Medium &amp; Hard star clears in #SONGS</p>
+                    </div>
+                    <i data-lucide="music" class="w-4 h-4 text-goldStar"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3E: GOOGLE SHEETS CSV LIVE SYNC MODAL (z-50)                    -->
+    <!-- ===================================================================== -->
+    <div id="sheets-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="handleBackdropClick(event, 'sheets-modal', closeSheetsModal)">
+        <div class="animate-modal x-surface border x-border rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sheet" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="text-lg font-display font-extrabold x-text-primary">Google Sheets CSV Sync</h3>
+                </div>
+                <button onclick="closeSheetsModal()" class="p-2 rounded-full x-hover x-text-secondary transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="x-card border x-border rounded-2xl p-3.5 text-xs space-y-2">
+                <p class="font-bold text-emerald-400">Keep your Cards updated from Google Sheets:</p>
+                <p class="x-text-secondary">
+                    Columns: <code class="text-xBlue">game,artist,theme,themeType,member,grade,level,imageUrl</code>
+                </p>
+                <p class="x-text-secondary">
+                    Set <code class="text-xBlue">grade</code> to <code class="x-text-primary font-bold">NONE</code> (Grey), <code class="x-text-primary font-bold">C</code>, <code class="x-text-primary font-bold">B</code>, <code class="x-text-primary font-bold">A</code>, <code class="x-text-primary font-bold">S</code>, or <code class="x-text-primary font-bold">R</code>, then publish your sheet as CSV and paste the link below.
+                </p>
+                <div class="pt-1">
+                    <button type="button" onclick="downloadCSVTemplate()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full x-surface x-hover border x-border text-xBlue font-bold transition cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Starter CSV Template
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label for="google-sheet-url" class="block text-xs font-bold x-text-primary">Published Google Sheets CSV URL</label>
+                <input type="url" id="google-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full x-card border x-border focus:border-xBlue focus:outline-none rounded-2xl px-3.5 py-2.5 text-xs x-text-primary placeholder-[#71767b]">
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t x-border">
+                <button type="button" onclick="closeSheetsModal()" class="px-4 py-2 rounded-full x-card x-hover text-xs font-bold x-text-primary transition cursor-pointer">Close</button>
+                <button type="button" id="sync-sheet-btn" onclick="syncFromGoogleSheet()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-xs font-extrabold text-white shadow-sm transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION JAVASCRIPT                                                -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'superstar_wireframe_tracker_v2';
+        const SHEET_URL_KEY = 'superstar_wireframe_sheet_url_v2';
+        const X_THEME_KEY = 'superstar_twitter_theme_mode';
+
+        const GAME_CONFIG = {
+            SMTOWN: {
+                key: 'SMTOWN',
+                shortName: 'SM',
+                handle: '@SMTOWN_SS',
+                fullName: 'SUPERSTAR SMTOWN',
+                bgClass: 'bg-[#ff4081]',
+                dotClass: 'bg-[#ff4081]',
+                softTagClass: 'bg-pink-200 text-pink-950 border-pink-300'
+            },
+            JYPNATION: {
+                key: 'JYPNATION',
+                shortName: 'JYP',
+                handle: '@JYPNATION_SS',
+                fullName: 'SUPERSTAR JYPNATION',
+                bgClass: 'bg-[#1a73e8]',
+                dotClass: 'bg-[#1a73e8]',
+                softTagClass: 'bg-sky-200 text-sky-950 border-sky-300'
+            },
+            STARSHIP: {
+                key: 'STARSHIP',
+                shortName: 'STARSHIP',
+                handle: '@STARSHIP_SS',
+                fullName: 'SUPERSTAR STARSHIP',
+                bgClass: 'bg-[#ff7b00]',
+                dotClass: 'bg-[#ff7b00]',
+                softTagClass: 'bg-orange-200 text-orange-950 border-orange-300'
+            }
+        };
+
+        // Pre-loaded Songs across SM, JYP, and STARSHIP
+        const DEFAULT_SONGS = [
+            // SMTOWN
+            { id: 'song-sm-1', game: 'SMTOWN', artist: 'SUHO', title: "Let's Love", easy: 3, medium: 3, hard: 3 },
+            { id: 'song-sm-2', game: 'SMTOWN', artist: 'SUHO', title: 'Grey Suit', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-sm-3', game: 'SMTOWN', artist: 'SUHO', title: '1 to 3', easy: 3, medium: 2, hard: 0 },
+            { id: 'song-sm-4', game: 'SMTOWN', artist: 'aespa', title: 'Whiplash', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-sm-5', game: 'SMTOWN', artist: 'aespa', title: 'Supernova', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-sm-6', game: 'SMTOWN', artist: 'EXO', title: 'Cream Soda', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-sm-7', game: 'SMTOWN', artist: 'EXO', title: 'Love Shot', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-sm-8', game: 'SMTOWN', artist: 'Red Velvet', title: 'Cosmic', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-sm-9', game: 'SMTOWN', artist: 'NCT 127', title: 'Walk', easy: 3, medium: 3, hard: 1 },
+            { id: 'song-sm-10', game: 'SMTOWN', artist: 'NCT DREAM', title: 'Smoothie', easy: 3, medium: 2, hard: 1 },
+            { id: 'song-sm-11', game: 'SMTOWN', artist: 'RIIZE', title: 'Boom Boom Bass', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-sm-12', game: 'SMTOWN', artist: 'SHINee', title: 'HARD', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-sm-13', game: 'SMTOWN', artist: "Girls' Generation", title: 'FOREVER 1', easy: 3, medium: 3, hard: 3 },
+
+            // JYPNATION
+            { id: 'song-jyp-1', game: 'JYPNATION', artist: 'TWICE', title: 'Strategy', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-jyp-2', game: 'JYPNATION', artist: 'TWICE', title: 'ONE SPARK', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-jyp-3', game: 'JYPNATION', artist: 'Stray Kids', title: 'Chk Chk Boom', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-jyp-4', game: 'JYPNATION', artist: 'Stray Kids', title: 'LALALALA', easy: 3, medium: 3, hard: 1 },
+            { id: 'song-jyp-5', game: 'JYPNATION', artist: 'ITZY', title: 'GOLD', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-jyp-6', game: 'JYPNATION', artist: 'DAY6', title: 'Melt Down', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-jyp-7', game: 'JYPNATION', artist: 'NMIXX', title: 'See that?', easy: 3, medium: 2, hard: 0 },
+
+            // STARSHIP
+            { id: 'song-ss-1', game: 'STARSHIP', artist: 'IVE', title: 'HEYA', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-ss-2', game: 'STARSHIP', artist: 'IVE', title: 'REBEL HEART', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-ss-3', game: 'STARSHIP', artist: 'MONSTA X', title: 'Beautiful Liar', easy: 3, medium: 3, hard: 2 },
+            { id: 'song-ss-4', game: 'STARSHIP', artist: 'WJSN', title: 'Last Sequence', easy: 3, medium: 3, hard: 3 },
+            { id: 'song-ss-5', game: 'STARSHIP', artist: 'CRAVITY', title: 'Love or Die', easy: 3, medium: 2, hard: 0 },
+            { id: 'song-ss-6', game: 'STARSHIP', artist: 'IDID', title: 'I Did It.', easy: 3, medium: 2, hard: 0 },
+            { id: 'song-ss-7', game: 'STARSHIP', artist: 'KiiiKiii', title: 'I DO ME', easy: 3, medium: 3, hard: 1 }
+        ];
+
+        // Pre-loaded Themes across SM, JYP, and STARSHIP
+        const DEFAULT_THEMES = [
+            // SMTOWN
+            {
+                id: 'sm-suho-selfportrait',
+                game: 'SMTOWN',
+                group: 'SUHO',
+                theme: 'SELF PORTRAIT',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Vocal', grade: 'R', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Dance', grade: 'R', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Rhythm', grade: 'R', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-suho-1to3',
+                game: 'SMTOWN',
+                group: 'SUHO',
+                theme: '1 to 3',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Vocal', grade: 'R', rLevel: 15, imageUrl: '', wishlist: false },
+                    { member: 'Dance', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Rhythm', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: true }
+                ]
+            },
+            {
+                id: 'sm-aespa-whiplash',
+                game: 'SMTOWN',
+                group: 'aespa',
+                theme: 'Whiplash',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Karina', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Giselle', grade: 'R', rLevel: 45, imageUrl: '', wishlist: false },
+                    { member: 'Winter', grade: 'R', rLevel: 55, imageUrl: '', wishlist: false },
+                    { member: 'Ningning', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: true }
+                ]
+            },
+            {
+                id: 'sm-exo-creamsoda',
+                game: 'SMTOWN',
+                group: 'EXO',
+                theme: 'Cream Soda',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Xiumin', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Suho', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Baekhyun', grade: 'R', rLevel: 40, imageUrl: '', wishlist: false },
+                    { member: 'Chen', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Chanyeol', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'D.O.', grade: 'R', rLevel: 40, imageUrl: '', wishlist: false },
+                    { member: 'Kai', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: true },
+                    { member: 'Sehun', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-rv-cosmic',
+                game: 'SMTOWN',
+                group: 'Red Velvet',
+                theme: 'Cosmic',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Irene', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Seulgi', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Wendy', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Joy', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Yeri', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-nct127-walk',
+                game: 'SMTOWN',
+                group: 'NCT 127',
+                theme: 'Walk',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Johnny', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false },
+                    { member: 'Taeyong', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Yuta', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Doyoung', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Jaehyun', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Jungwoo', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Mark', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Haechan', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-nctdream-smoothie',
+                game: 'SMTOWN',
+                group: 'NCT DREAM',
+                theme: 'Smoothie',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Mark', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Renjun', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Jeno', grade: 'R', rLevel: 32, imageUrl: '', wishlist: false },
+                    { member: 'Haechan', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Jaemin', grade: 'R', rLevel: 34, imageUrl: '', wishlist: false },
+                    { member: 'Chenle', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Jisung', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-riize-boom',
+                game: 'SMTOWN',
+                group: 'RIIZE',
+                theme: 'Boom Boom Bass',
+                type: 'NORMAL',
+                cards: [
+                    { member: 'Shotaro', grade: 'R', rLevel: 15, imageUrl: '', wishlist: false },
+                    { member: 'Eunseok', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Sungchan', grade: 'R', rLevel: 15, imageUrl: '', wishlist: false },
+                    { member: 'Wonbin', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Sohee', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Anton', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-shinee-hard',
+                game: 'SMTOWN',
+                group: 'SHINee',
+                theme: 'HARD',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Onew', grade: 'R', rLevel: 40, imageUrl: '', wishlist: false },
+                    { member: 'Key', grade: 'R', rLevel: 45, imageUrl: '', wishlist: false },
+                    { member: 'Minho', grade: 'R', rLevel: 40, imageUrl: '', wishlist: false },
+                    { member: 'Taemin', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'sm-snsd-forever1',
+                game: 'SMTOWN',
+                group: "Girls' Generation",
+                theme: 'FOREVER 1',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Taeyeon', grade: 'R', rLevel: 60, imageUrl: '', wishlist: false },
+                    { member: 'Sunny', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Tiffany', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Hyoyeon', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Yuri', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Sooyoung', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'YoonA', grade: 'R', rLevel: 45, imageUrl: '', wishlist: false },
+                    { member: 'Seohyun', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+
+            // JYPNATION
+            {
+                id: 'jyp-twice-strategy',
+                game: 'JYPNATION',
+                group: 'TWICE',
+                theme: 'Strategy',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Nayeon', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false },
+                    { member: 'Jeongyeon', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Momo', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false },
+                    { member: 'Sana', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Jihyo', grade: 'R', rLevel: 28, imageUrl: '', wishlist: false },
+                    { member: 'Mina', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: true },
+                    { member: 'Dahyun', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Chaeyoung', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Tzuyu', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'jyp-skz-chk',
+                game: 'JYPNATION',
+                group: 'Stray Kids',
+                theme: 'Chk Chk Boom',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Bang Chan', grade: 'R', rLevel: 60, imageUrl: '', wishlist: false },
+                    { member: 'Lee Know', grade: 'R', rLevel: 55, imageUrl: '', wishlist: false },
+                    { member: 'Changbin', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false },
+                    { member: 'Hyunjin', grade: 'R', rLevel: 65, imageUrl: '', wishlist: false },
+                    { member: 'Han', grade: 'R', rLevel: 58, imageUrl: '', wishlist: false },
+                    { member: 'Felix', grade: 'R', rLevel: 62, imageUrl: '', wishlist: false },
+                    { member: 'Seungmin', grade: 'R', rLevel: 52, imageUrl: '', wishlist: false },
+                    { member: 'I.N', grade: 'R', rLevel: 50, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'jyp-itzy-gold',
+                game: 'JYPNATION',
+                group: 'ITZY',
+                theme: 'GOLD',
+                type: 'NORMAL',
+                cards: [
+                    { member: 'Yeji', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Lia', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Ryujin', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Chaeryeong', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Yuna', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'jyp-nmixx-seethat',
+                game: 'JYPNATION',
+                group: 'NMIXX',
+                theme: 'See that?',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Lily', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Haewon', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Sullyoon', grade: 'R', rLevel: 32, imageUrl: '', wishlist: false },
+                    { member: 'Bae', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Jiwoo', grade: 'R', rLevel: 28, imageUrl: '', wishlist: false },
+                    { member: 'Kyujin', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'jyp-day6-meltdown',
+                game: 'JYPNATION',
+                group: 'DAY6',
+                theme: 'Melt Down',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Sungjin', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false },
+                    { member: 'Young K', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Wonpil', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Dowoon', grade: 'R', rLevel: 30, imageUrl: '', wishlist: false }
+                ]
+            },
+
+            // STARSHIP
+            {
+                id: 'ss-ive-heya',
+                game: 'STARSHIP',
+                group: 'IVE',
+                theme: 'HEYA',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Yujin', grade: 'R', rLevel: 40, imageUrl: '', wishlist: false },
+                    { member: 'Gaeul', grade: 'R', rLevel: 35, imageUrl: '', wishlist: false },
+                    { member: 'Rei', grade: 'R', rLevel: 38, imageUrl: '', wishlist: false },
+                    { member: 'Wonyoung', grade: 'R', rLevel: 45, imageUrl: '', wishlist: false },
+                    { member: 'Liz', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: true },
+                    { member: 'Leeseo', grade: 'R', rLevel: 33, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'ss-monstax-beautiful',
+                game: 'STARSHIP',
+                group: 'MONSTA X',
+                theme: 'Beautiful Liar',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Shownu', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Minhyuk', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Kihyun', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false },
+                    { member: 'Hyungwon', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Joohoney', grade: 'R', rLevel: 22, imageUrl: '', wishlist: false },
+                    { member: 'I.M', grade: 'R', rLevel: 24, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'ss-wjsn-lastsequence',
+                game: 'STARSHIP',
+                group: 'WJSN',
+                theme: 'Last Sequence',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Seola', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Bona', grade: 'R', rLevel: 22, imageUrl: '', wishlist: false },
+                    { member: 'Exy', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Soobin', grade: 'R', rLevel: 18, imageUrl: '', wishlist: false },
+                    { member: 'Luda', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Dawon', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Eunseo', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Yeoreum', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Dayoung', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Yeonjung', grade: 'R', rLevel: 25, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'ss-cravity-loveordie',
+                game: 'STARSHIP',
+                group: 'CRAVITY',
+                theme: 'Love or Die',
+                type: 'NORMAL',
+                cards: [
+                    { member: 'Serim', grade: 'R', rLevel: 15, imageUrl: '', wishlist: false },
+                    { member: 'Allen', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Jungmo', grade: 'R', rLevel: 15, imageUrl: '', wishlist: false },
+                    { member: 'Woobin', grade: 'R', rLevel: 18, imageUrl: '', wishlist: false },
+                    { member: 'Wonjin', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Minhee', grade: 'R', rLevel: 20, imageUrl: '', wishlist: false },
+                    { member: 'Hyeongjun', grade: 'R', rLevel: 18, imageUrl: '', wishlist: false },
+                    { member: 'Taeyoung', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Seongmin', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'ss-kiiikiii-idome',
+                game: 'STARSHIP',
+                group: 'KiiiKiii',
+                theme: 'I DO ME',
+                type: 'LIMITED',
+                cards: [
+                    { member: 'Jiyu', grade: 'R', rLevel: 10, imageUrl: '', wishlist: false },
+                    { member: 'Leesol', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Sui', grade: 'R', rLevel: 10, imageUrl: '', wishlist: false },
+                    { member: 'Haum', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Kya', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            },
+            {
+                id: 'ss-idid-debut',
+                game: 'STARSHIP',
+                group: 'IDID',
+                theme: 'I Did It.',
+                type: 'NORMAL',
+                cards: [
+                    { member: 'Jang Yonghoon', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Kim Minjae', grade: 'A', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Park Wonbin', grade: 'R', rLevel: 5, imageUrl: '', wishlist: false },
+                    { member: 'Chu Yoochan', grade: 'B', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Park Seonghyeon', grade: 'S', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Baek Junhyuk', grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false },
+                    { member: 'Jeong Semin', grade: 'C', rLevel: 1, imageUrl: '', wishlist: false }
+                ]
+            }
+        ];
+
+        // Global State
+        let state = {
+            songs: [],
+            themes: [],
+            activeGame: null,           // 'SMTOWN', 'JYPNATION', or 'STARSHIP'
+            songDifficultyFilter: 'ALL',// 'ALL', 'EASY', 'MEDIUM', 'HARD'
+            cardArtistFilter: 'ALL',    // 'ALL' or specific artist name
+            editingCard: null
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedXTheme = localStorage.getItem(X_THEME_KEY) || 'dark';
+            setTwitterTheme(savedXTheme);
+            loadFromStorage();
+            const savedUrl = localStorage.getItem(SHEET_URL_KEY);
+            if (savedUrl) document.getElementById('google-sheet-url').value = savedUrl;
+            refreshAll();
+            lucide.createIcons();
+        });
+
+        // Twitter Theme Mode Switcher: Lights Out (dark), Dim (dim), Light (light)
+        function setTwitterTheme(mode) {
+            const root = document.documentElement;
+            root.classList.remove('dark', 'theme-dim', 'theme-light');
+            if (mode === 'dim') {
+                root.classList.add('dark', 'theme-dim');
+            } else if (mode === 'light') {
+                root.classList.add('theme-light');
+            } else {
+                root.classList.add('dark');
+                mode = 'dark';
+            }
+            localStorage.setItem(X_THEME_KEY, mode);
+
+            document.querySelectorAll('.xtheme-btn').forEach(btn => {
+                const active = btn.dataset.xtheme === mode;
+                btn.className = active
+                    ? 'xtheme-btn px-2 py-1 rounded-full text-[10px] font-extrabold transition cursor-pointer bg-xBlue text-white'
+                    : 'xtheme-btn px-2 py-1 rounded-full text-[10px] font-bold transition cursor-pointer x-text-secondary hover:text-xBlue';
+            });
+        }
+
+        // Escape key closes top-most open modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('card-editor-modal').classList.contains('hidden')) closeCardEditorModal();
+                else if (!document.getElementById('theme-modal').classList.contains('hidden')) closeThemeModal();
+                else if (!document.getElementById('song-modal').classList.contains('hidden')) closeSongModal();
+                else if (!document.getElementById('quick-add-modal').classList.contains('hidden')) closeQuickAddChooser();
+                else if (!document.getElementById('sheets-modal').classList.contains('hidden')) closeSheetsModal();
+                else if (!document.getElementById('songs-popup-modal').classList.contains('hidden')) closeSongsPopup();
+                else if (!document.getElementById('card-popup-modal').classList.contains('hidden')) closeCardPopup();
+                else if (!document.getElementById('game-hub-modal').classList.contains('hidden')) closeGameHubPopup();
+            }
+        });
+
+        function handleBackdropClick(event, modalId, closeFn) {
+            if (event.target.id === modalId) closeFn();
+        }
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.themes) && Array.isArray(parsed.songs)) {
+                        state.themes = parsed.themes;
+                        state.songs = parsed.songs;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+            state.songs = JSON.parse(JSON.stringify(DEFAULT_SONGS));
+            state.themes = JSON.parse(JSON.stringify(DEFAULT_THEMES));
+            saveToStorage();
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    songs: state.songs,
+                    themes: state.themes
+                }));
+            } catch (err) {
+                showToast('Storage warning: export JSON backup.', 'error');
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto ${type === 'error' ? 'bg-red-600 text-white' : 'bg-xBlue text-white'} px-4 py-2.5 rounded-full shadow-xl text-xs font-extrabold flex items-center gap-2 transition-all duration-300`;
+            toast.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 250);
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function refreshAll() {
+            updateHomeScreenStats();
+            if (state.activeGame) {
+                updateGameHubStats();
+                if (!document.getElementById('songs-popup-modal').classList.contains('hidden')) {
+                    renderSongsList();
+                }
+                if (!document.getElementById('card-popup-modal').classList.contains('hidden')) {
+                    renderCardArtistControls();
+                    renderCardThemesList();
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 1. HOME SCREEN & TWITTER PROFILE STATS
+        // =====================================================================
+        function updateHomeScreenStats() {
+            let totalCardsAll = 0;
+            let ownedCardsAll = 0;
+            let totalRCardsAll = 0;
+            let wishlistCountAll = 0;
+            let totalStarsAll = 0;
+
+            state.songs.forEach(s => {
+                totalStarsAll += (s.easy || 0) + (s.medium || 0) + (s.hard || 0);
+            });
+
+            ['SMTOWN', 'JYPNATION', 'STARSHIP'].forEach(gameKey => {
+                const gSongs = state.songs.filter(s => s.game === gameKey);
+                const gThemes = state.themes.filter(t => t.game === gameKey);
+
+                let gTotalCards = 0;
+                let gOwnedCards = 0;
+                gThemes.forEach(t => {
+                    t.cards.forEach(c => {
+                        gTotalCards++;
+                        if (c.grade && c.grade !== 'NONE') {
+                            gOwnedCards++;
+                            if (c.grade === 'R') totalRCardsAll++;
+                        }
+                        if (c.wishlist) wishlistCountAll++;
+                    });
+                });
+
+                totalCardsAll += gTotalCards;
+                ownedCardsAll += gOwnedCards;
+
+                const elId = gameKey === 'SMTOWN' ? 'home-sm-stats' : gameKey === 'JYPNATION' ? 'home-jyp-stats' : 'home-ss-stats';
+                document.getElementById(elId).textContent = `${gSongs.length} Songs • ${gOwnedCards}/${gTotalCards} Cards`;
+            });
+
+            document.getElementById('top-summary-text').textContent =
+                `@superstar_dex • ${ownedCardsAll}/${totalCardsAll} Cards`;
+            document.getElementById('profile-owned-count').textContent = `${ownedCardsAll}/${totalCardsAll}`;
+            document.getElementById('profile-r-count').textContent = totalRCardsAll;
+            document.getElementById('profile-stars-count').textContent = totalStarsAll;
+            document.getElementById('home-wishlist-pill').textContent = `★ ${wishlistCountAll} Wishlist`;
+        }
+
+        // =====================================================================
+        // 2. POPUP 1: GAME HUB POPUP (SM / JYP / STARSHIP -> SONGS / CARD)
+        // =====================================================================
+        function openGameHubPopup(gameKey) {
+            state.activeGame = gameKey;
+            const cfg = GAME_CONFIG[gameKey];
+
+            const banner = document.getElementById('hub-game-banner');
+            banner.className = `w-full py-5 px-6 rounded-3xl ${cfg.bgClass} text-white text-center shadow-lg mt-3`;
+            document.getElementById('hub-game-title').textContent = cfg.shortName;
+            document.getElementById('hub-game-subtitle').textContent = `${cfg.fullName} • ${cfg.handle}`;
+
+            updateGameHubStats();
+
+            const modal = document.getElementById('game-hub-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeGameHubPopup() {
+            const modal = document.getElementById('game-hub-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activeGame = null;
+        }
+
+        function updateGameHubStats() {
+            const gameKey = state.activeGame;
+            if (!gameKey) return;
+
+            const gSongs = state.songs.filter(s => s.game === gameKey);
+            let earnedStars = 0;
+            let maxStars = gSongs.length * 9;
+            gSongs.forEach(s => {
+                earnedStars += (s.easy || 0) + (s.medium || 0) + (s.hard || 0);
+            });
+            document.getElementById('hub-songs-count').textContent = `${gSongs.length} Songs • ${earnedStars}/${maxStars} ★ Stars`;
+
+            const gThemes = state.themes.filter(t => t.game === gameKey);
+            let totalCards = 0;
+            let ownedCards = 0;
+            gThemes.forEach(t => {
+                t.cards.forEach(c => {
+                    totalCards++;
+                    if (c.grade && c.grade !== 'NONE') ownedCards++;
+                });
+            });
+            document.getElementById('hub-cards-count').textContent = `${ownedCards} / ${totalCards} Cards Obtained`;
+        }
+
+        // =====================================================================
+        // 3. POPUP 2A: SONGS POPUP (DIFFICULTY FILTER/SORTER + STARS BY ARTIST)
+        // =====================================================================
+        function openSongsPopup() {
+            if (!state.activeGame) return;
+            const cfg = GAME_CONFIG[state.activeGame];
+            document.getElementById('songs-modal-game-dot').className = `w-2.5 h-2.5 rounded-full ${cfg.dotClass}`;
+            document.getElementById('song-search-input').value = '';
+            document.getElementById('song-status-filter').value = 'ALL';
+            document.getElementById('song-sort-select').value = 'ARTIST_AZ';
+            state.songDifficultyFilter = 'ALL';
+            updateSongDifficultyPills();
+            renderSongsList();
+
+            const modal = document.getElementById('songs-popup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSongsPopup() {
+            const modal = document.getElementById('songs-popup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            updateGameHubStats();
+            updateHomeScreenStats();
+        }
+
+        function setSongDifficultyFilter(diff) {
+            state.songDifficultyFilter = diff;
+            updateSongDifficultyPills();
+            renderSongsList();
+        }
+
+        function updateSongDifficultyPills() {
+            document.querySelectorAll('.sdiff-pill').forEach(btn => {
+                const active = btn.dataset.sdiff === state.songDifficultyFilter;
+                btn.className = active
+                    ? 'sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer bg-xBlue text-white shadow-sm'
+                    : 'sdiff-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer x-card x-text-secondary hover:text-xBlue border x-border';
+            });
+        }
+
+        function getSongStarTotalForFilter(song, diffFilter) {
+            if (diffFilter === 'EASY') return song.easy || 0;
+            if (diffFilter === 'MEDIUM') return song.medium || 0;
+            if (diffFilter === 'HARD') return song.hard || 0;
+            return (song.easy || 0) + (song.medium || 0) + (song.hard || 0);
+        }
+
+        function renderSongsList() {
+            const gameKey = state.activeGame;
+            if (!gameKey) return;
+
+            const query = document.getElementById('song-search-input').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('song-status-filter').value;
+            const sortBy = document.getElementById('song-sort-select').value;
+            const diffFilter = state.songDifficultyFilter;
+
+            const gameSongs = state.songs.filter(s => s.game === gameKey).filter(s => {
+                if (query && !s.artist.toLowerCase().includes(query) && !s.title.toLowerCase().includes(query)) {
+                    return false;
+                }
+                if (statusFilter === 'CLEARED') {
+                    if (diffFilter === 'EASY') return s.easy === 3;
+                    if (diffFilter === 'MEDIUM') return s.medium === 3;
+                    if (diffFilter === 'HARD') return s.hard === 3;
+                    return s.easy === 3 && s.medium === 3 && s.hard === 3;
+                }
+                if (statusFilter === 'INCOMPLETE') {
+                    if (diffFilter === 'EASY') return s.easy < 3;
+                    if (diffFilter === 'MEDIUM') return s.medium < 3;
+                    if (diffFilter === 'HARD') return s.hard < 3;
+                    return s.easy < 3 || s.medium < 3 || s.hard < 3;
+                }
+                if (statusFilter === 'UNPLAYED') {
+                    if (diffFilter === 'EASY') return (s.easy || 0) === 0;
+                    if (diffFilter === 'MEDIUM') return (s.medium || 0) === 0;
+                    if (diffFilter === 'HARD') return (s.hard || 0) === 0;
+                    return (s.easy || 0) === 0 && (s.medium || 0) === 0 && (s.hard || 0) === 0;
+                }
+                return true;
+            });
+
+            const container = document.getElementById('songs-list-container');
+            if (gameSongs.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 text-center space-y-2">
+                        <p class="text-sm font-extrabold x-text-primary">No songs found in this timeline</p>
+                        <p class="text-xs x-text-secondary">Try clearing the filter or click "+ Add Song" above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Categorise Songs by Artist
+            const artistGroups = new Map();
+            gameSongs.forEach(song => {
+                if (!artistGroups.has(song.artist)) artistGroups.set(song.artist, []);
+                artistGroups.get(song.artist).push(song);
+            });
+
+            let entries = Array.from(artistGroups.entries()).map(([artistName, songs]) => {
+                const sortedSongs = [...songs].sort((a, b) => {
+                    if (sortBy === 'MOST_STARS') return getSongStarTotalForFilter(b, diffFilter) - getSongStarTotalForFilter(a, diffFilter);
+                    if (sortBy === 'LEAST_STARS') return getSongStarTotalForFilter(a, diffFilter) - getSongStarTotalForFilter(b, diffFilter);
+                    return a.title.localeCompare(b.title);
+                });
+                const groupStars = sortedSongs.reduce((sum, s) => sum + getSongStarTotalForFilter(s, diffFilter), 0);
+                return { artistName, songs: sortedSongs, groupStars };
+            });
+
+            if (sortBy === 'ARTIST_AZ') {
+                entries.sort((a, b) => a.artistName.localeCompare(b.artistName));
+            } else if (sortBy === 'MOST_STARS') {
+                entries.sort((a, b) => b.groupStars - a.groupStars);
+            } else if (sortBy === 'LEAST_STARS') {
+                entries.sort((a, b) => a.groupStars - b.groupStars);
+            }
+
+            const cfg = GAME_CONFIG[gameKey];
+
+            container.innerHTML = entries.map(({ artistName, songs }) => {
+                const handleSlug = '@' + artistName.toLowerCase().replace(/[^a-z0-9]/g, '') + '_official';
+                const avatarGrad = getMemberGradient(artistName, cfg.shortName);
+                const initials = artistName.slice(0, 2).toUpperCase();
+
+                const songsHtml = songs.map(song => {
+                    const showEasy = diffFilter === 'ALL' || diffFilter === 'EASY';
+                    const showMed = diffFilter === 'ALL' || diffFilter === 'MEDIUM';
+                    const showHard = diffFilter === 'ALL' || diffFilter === 'HARD';
+
+                    return `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 x-card x-hover border x-border rounded-2xl px-3.5 py-2.5 transition">
+                            <div class="flex items-center justify-between sm:justify-start gap-2">
+                                <span class="font-bold text-sm x-text-primary">${escapeHtml(song.title)}</span>
+                                <button onclick="deleteSong('${song.id}')" title="Delete Song" class="sm:hidden p-1 x-text-secondary hover:text-red-400 cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${showEasy ? renderDifficultyStars(song.id, 'easy', 'EASY', song.easy) : ''}
+                                ${showMed ? renderDifficultyStars(song.id, 'medium', 'MEDIUM', song.medium) : ''}
+                                ${showHard ? renderDifficultyStars(song.id, 'hard', 'HARD', song.hard) : ''}
+                                <button onclick="deleteSong('${song.id}')" title="Delete Song" class="hidden sm:inline-flex p-1.5 rounded-full x-text-secondary hover:text-red-400 x-surface transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <!-- Tweet-Style Artist Song Post -->
+                    <section class="p-4 sm:p-5 x-hover transition flex gap-3">
+                        <!-- Artist Circular Avatar -->
+                        <div class="w-10 h-10 rounded-full ${avatarGrad} flex items-center justify-center shrink-0 text-white font-display font-extrabold text-xs shadow">
+                            ${escapeHtml(initials)}
+                        </div>
+
+                        <!-- Tweet Content Body -->
+                        <div class="flex-1 min-w-0 space-y-2.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-extrabold text-sm x-text-primary">${escapeHtml(artistName)}</span>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 text-xBlue fill-current shrink-0">
+                                    <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                                </svg>
+                                <span class="text-xs x-text-secondary">${escapeHtml(handleSlug)} · ${songs.length} ${songs.length === 1 ? 'Song' : 'Songs'}</span>
+                            </div>
+
+                            <div class="space-y-2">
+                                ${songsHtml}
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderDifficultyStars(songId, diffKey, label, currentStars) {
+            let starsHtml = '';
+            for (let i = 1; i <= 3; i++) {
+                const filled = i <= currentStars;
+                starsHtml += `
+                    <button
+                        type="button"
+                        onclick="setSongStars('${songId}', '${diffKey}', ${i})"
+                        title="Set ${label} to ${i} Star${i > 1 ? 's' : ''}"
+                        class="text-base leading-none transition-transform hover:scale-125 cursor-pointer ${filled ? 'text-goldStar drop-shadow-[0_0_4px_rgba(255,212,59,0.6)]' : 'text-gray-600 hover:text-gray-400'}"
+                    >★</button>
+                `;
+            }
+
+            return `
+                <div class="inline-flex items-center gap-1.5 x-surface border ${currentStars === 3 ? 'border-goldStar/50' : 'x-border'} rounded-full px-3 py-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider ${currentStars === 3 ? 'text-goldStar' : 'x-text-secondary'}">${label}</span>
+                    <div class="flex items-center gap-0.5">${starsHtml}</div>
+                </div>
+            `;
+        }
+
+        function setSongStars(songId, diffKey, starVal) {
+            const song = state.songs.find(s => s.id === songId);
+            if (!song) return;
+            song[diffKey] = song[diffKey] === starVal ? 0 : starVal;
+            saveToStorage();
+            refreshAll();
+        }
+
+        function openAddSongModal() {
+            document.getElementById('song-game').value = state.activeGame || 'SMTOWN';
+            document.getElementById('song-artist').value = '';
+            document.getElementById('song-title').value = '';
+            const modal = document.getElementById('song-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSongModal() {
+            const modal = document.getElementById('song-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSaveSong(e) {
+            e.preventDefault();
+            const game = document.getElementById('song-game').value;
+            const artist = document.getElementById('song-artist').value.trim();
+            const title = document.getElementById('song-title').value.trim();
+            const easy = parseInt(document.getElementById('song-easy-stars').value, 10) || 0;
+            const medium = parseInt(document.getElementById('song-medium-stars').value, 10) || 0;
+            const hard = parseInt(document.getElementById('song-hard-stars').value, 10) || 0;
+
+            state.songs.unshift({
+                id: 'song-' + Date.now(),
+                game,
+                artist,
+                title,
+                easy,
+                medium,
+                hard
+            });
+
+            saveToStorage();
+            closeSongModal();
+            refreshAll();
+            showToast(`Posted "${title}" (${artist})`);
+        }
+
+        function deleteSong(songId) {
+            state.songs = state.songs.filter(s => s.id !== songId);
+            saveToStorage();
+            refreshAll();
+            showToast('Deleted song post');
+        }
+
+        // =====================================================================
+        // 4. POPUP 2B: CARD POPUP (CARD SHOWS BY ARTIST THEME + GREYSCALE)
+        // =====================================================================
+        function openCardPopup() {
+            if (!state.activeGame) return;
+            const cfg = GAME_CONFIG[state.activeGame];
+            document.getElementById('cards-modal-game-dot').className = `w-2.5 h-2.5 rounded-full ${cfg.dotClass}`;
+            state.cardArtistFilter = 'ALL';
+            document.getElementById('card-theme-status-filter').value = 'ALL';
+            document.getElementById('card-search-input').value = '';
+
+            renderCardArtistControls();
+            renderCardThemesList();
+
+            const modal = document.getElementById('card-popup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCardPopup() {
+            const modal = document.getElementById('card-popup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            updateGameHubStats();
+            updateHomeScreenStats();
+        }
+
+        function setCardArtistFilter(artistName) {
+            state.cardArtistFilter = artistName;
+            renderCardArtistControls();
+            renderCardThemesList();
+            lucide.createIcons();
+        }
+
+        function renderCardArtistControls() {
+            const gameKey = state.activeGame;
+            if (!gameKey) return;
+
+            const gameThemes = state.themes.filter(t => t.game === gameKey);
+            const artists = Array.from(new Set(gameThemes.map(t => t.group)));
+
+            // Update Artist Dropdown
+            const selectEl = document.getElementById('card-artist-select');
+            selectEl.innerHTML = `<option value="ALL">All Artists (${artists.length})</option>` +
+                artists.map(a => `<option value="${escapeHtml(a)}" ${state.cardArtistFilter === a ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
+
+            // Update Artist Horizontal Pills
+            const container = document.getElementById('card-artist-pills');
+            const allActive = state.cardArtistFilter === 'ALL';
+
+            let html = `
+                <button
+                    type="button"
+                    onclick="setCardArtistFilter('ALL')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${allActive ? 'bg-xBlue text-white shadow-sm' : 'x-card x-text-secondary hover:text-xBlue border x-border'}"
+                >All Artists (${artists.length})</button>
+            `;
+
+            html += artists.map(artist => {
+                const active = state.cardArtistFilter === artist;
+                return `
+                    <button
+                        type="button"
+                        onclick="setCardArtistFilter('${escapeHtml(artist).replace(/'/g, "\\'")}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${active ? 'bg-xBlue text-white shadow-sm' : 'x-card x-text-secondary hover:text-xBlue border x-border'}"
+                    >${escapeHtml(artist)}</button>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function renderCardThemesList() {
+            const gameKey = state.activeGame;
+            if (!gameKey) return;
+
+            const statusFilter = document.getElementById('card-theme-status-filter').value;
+            const searchQuery = document.getElementById('card-search-input').value.trim().toLowerCase();
+            const gameThemes = state.themes.filter(t => t.game === gameKey);
+
+            let totalCards = 0;
+            let ownedCards = 0;
+            gameThemes.forEach(t => {
+                t.cards.forEach(c => {
+                    totalCards++;
+                    if (c.grade && c.grade !== 'NONE') ownedCards++;
+                });
+            });
+            document.getElementById('card-popup-summary').textContent = `${ownedCards} / ${totalCards} Cards Obtained`;
+
+            const filteredThemes = gameThemes.filter(t => {
+                if (state.cardArtistFilter !== 'ALL' && t.group !== state.cardArtistFilter) return false;
+                if (searchQuery) {
+                    const matchGroup = t.group.toLowerCase().includes(searchQuery);
+                    const matchTheme = t.theme.toLowerCase().includes(searchQuery);
+                    const matchMember = t.cards.some(c => c.member.toLowerCase().includes(searchQuery));
+                    if (!matchGroup && !matchTheme && !matchMember) return false;
+                }
+                const owned = t.cards.filter(c => c.grade && c.grade !== 'NONE').length;
+                const isComplete = t.cards.length > 0 && owned === t.cards.length;
+                if (statusFilter === 'INCOMPLETE' && isComplete) return false;
+                if (statusFilter === 'COMPLETED' && !isComplete) return false;
+                if (statusFilter === 'WISHLIST' && !t.cards.some(c => c.wishlist)) return false;
+                return true;
+            });
+
+            const container = document.getElementById('card-themes-container');
+            if (filteredThemes.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 text-center space-y-2">
+                        <p class="text-sm font-extrabold x-text-primary">No themes match this filter</p>
+                        <p class="text-xs x-text-secondary">Select "All Artists" or click "+ Add Theme" above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const cfg = GAME_CONFIG[gameKey];
+
+            container.innerHTML = filteredThemes.map(theme => {
+                const total = theme.cards.length;
+                const owned = theme.cards.filter(c => c.grade && c.grade !== 'NONE').length;
+                const isComplete = total > 0 && owned === total;
+                const handleSlug = '@' + theme.group.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+                const slotsHtml = theme.cards.map((card, idx) => renderCardSlot(theme, card, idx)).join('');
+
+                return `
+                    <!-- Tweet-Style Theme Post -->
+                    <article class="p-4 sm:p-5 x-hover transition space-y-3.5">
+                        <!-- Tweet Header Row -->
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-extrabold text-sm x-text-primary">${escapeHtml(theme.group)}</span>
+                                ${isComplete
+                                    ? `<svg viewBox="0 0 24 24" class="w-4 h-4 text-amber-400 fill-current shrink-0" title="Completed Theme"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path></svg>`
+                                    : `<svg viewBox="0 0 24 24" class="w-4 h-4 text-xBlue fill-current shrink-0"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path></svg>`
+                                }
+                                <span class="text-xs x-text-secondary">${escapeHtml(handleSlug)} · #${escapeHtml(theme.theme.replace(/\s+/g, ''))}</span>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <button onclick="openEditThemeModal('${theme.id}')" title="Edit Theme" class="p-1.5 rounded-full x-text-secondary hover:text-xBlue x-surface transition cursor-pointer">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteTheme('${theme.id}')" title="Delete Theme" class="p-1.5 rounded-full x-text-secondary hover:text-red-400 x-surface transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Wireframe Layout inside Tweet Media Attachment: Left Artist/Theme Pill + Right Cards -->
+                        <div class="flex flex-col lg:flex-row lg:items-center gap-4 sm:gap-5">
+                            <!-- Left Artist + Theme Label Box (Matches Wireframe Pink Box "SUHO / SELF PORTRAIT") -->
+                            <div class="lg:w-52 shrink-0">
+                                <div class="px-4 py-3 rounded-2xl border ${cfg.softTagClass} shadow-sm w-full">
+                                    <p class="font-wireframe font-bold text-base sm:text-lg uppercase tracking-wide leading-tight">
+                                        ${escapeHtml(theme.group)}
+                                    </p>
+                                    <p class="font-wireframe font-bold text-sm sm:text-base uppercase tracking-wide opacity-90 mt-0.5">
+                                        ${escapeHtml(theme.theme)}
+                                    </p>
+                                    <div class="mt-2 flex items-center justify-between text-[11px] font-extrabold">
+                                        <span>${owned}/${total} Obtained</span>
+                                        <span>${theme.type === 'LIMITED' ? 'LE' : theme.type}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Side: SUPERSTAR Cards Side-by-Side -->
+                            <div class="flex-1 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4">
+                                ${slotsHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderCardSlot(theme, card, cardIndex) {
+            const grade = card.grade || 'NONE';
+            const isOwned = grade !== 'NONE';
+            const frameClass = `frame-${grade}`;
+
+            let topLeftBadge = '';
+            if (grade === 'NONE') {
+                topLeftBadge = `
+                    <div class="absolute top-1.5 left-1.5 z-20 px-1.5 py-0.5 rounded-full bg-black/85 border border-gray-600 text-[9px] font-extrabold tracking-wider text-gray-300">
+                        GREY
+                    </div>
+                `;
+            } else if (grade === 'R') {
+                topLeftBadge = `
+                    <div class="absolute -top-0.5 left-1.5 z-20 select-none pointer-events-none">
+                        <span class="r-emblem-text text-2xl sm:text-3xl leading-none">R</span>
+                    </div>
+                `;
+            } else {
+                const badgeColors = {
+                    C: 'bg-amber-900/95 text-amber-200 border-amber-500',
+                    B: 'bg-slate-700/95 text-slate-100 border-slate-300',
+                    A: 'bg-amber-600/95 text-yellow-100 border-yellow-300',
+                    S: 'bg-purple-800/95 text-purple-100 border-purple-300'
+                };
+                topLeftBadge = `
+                    <div class="absolute top-1.5 left-1.5 z-20 w-6 h-6 rounded-full border ${badgeColors[grade]} flex items-center justify-center font-display font-extrabold text-xs shadow-md">
+                        ${grade}
+                    </div>
+                `;
+            }
+
+            let bottomBar = '';
+            if (grade === 'NONE') {
+                bottomBar = `
+                    <div class="absolute inset-x-0 bottom-0 z-20 bg-black/85 px-2 py-1 flex items-center justify-between border-t border-gray-700">
+                        <span class="text-[10px] text-gray-400 font-semibold">Not obtained</span>
+                        <span class="text-[10px] text-gray-500 font-bold">0</span>
+                    </div>
+                `;
+            } else if (grade === 'R') {
+                bottomBar = `
+                    <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-2 py-1 flex items-center justify-between">
+                        <span class="text-goldStar text-xs leading-none drop-shadow">★</span>
+                        <span class="text-white font-display font-extrabold text-xs tracking-tight drop-shadow">${card.rLevel || 1}</span>
+                    </div>
+                `;
+            } else {
+                const starCount = grade === 'C' ? 1 : grade === 'B' ? 2 : grade === 'A' ? 3 : 5;
+                bottomBar = `
+                    <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-2 py-1 flex items-center justify-center">
+                        <span class="text-goldStar text-[10px] tracking-widest leading-none">${'★'.repeat(starCount)}</span>
+                    </div>
+                `;
+            }
+
+            const portraitBg = getMemberGradient(theme.group, card.member);
+            const initials = card.member.slice(0, 2).toUpperCase();
+
+            const imageHtml = card.imageUrl
+                ? `<img src="${escapeHtml(card.imageUrl)}" alt="${escapeHtml(card.member)}" onerror="this.style.display='none'" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full ${portraitBg} flex flex-col items-center justify-center p-2 text-center select-none">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-white/90 drop-shadow-md">${escapeHtml(initials)}</span>
+                        <span class="text-[9px] font-semibold uppercase tracking-widest text-white/75 mt-1 line-clamp-1">${escapeHtml(theme.group)}</span>
+                   </div>`;
+
+            const wishlistBadge = card.wishlist
+                ? `<span class="absolute bottom-7 left-1.5 z-20 px-1.5 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-extrabold shadow">★</span>`
+                : '';
+
+            return `
+                <div class="flex flex-col items-center group">
+                    <div
+                        onclick="openCardEditorModal('${theme.id}', ${cardIndex})"
+                        title="Click to edit ${escapeHtml(card.member)} (${isOwned ? grade : 'Grey / Not obtained yet'})"
+                        class="ss-card-frame ${frameClass} w-full aspect-[3/4] overflow-hidden cursor-pointer select-none"
+                    >
+                        ${topLeftBadge}
+                        ${wishlistBadge}
+
+                        <!-- One-Click Toggle (+ / ✓) -->
+                        <button
+                            type="button"
+                            onclick="quickToggleCard(event, '${theme.id}', ${cardIndex})"
+                            title="${isOwned ? 'Set back to Grey (Unobtained)' : 'Quick Obtain (R1)'}"
+                            class="absolute top-1.5 right-1.5 z-30 w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold transition shadow-md cursor-pointer ${isOwned ? 'bg-black/80 text-goldStar border border-goldStar/50 hover:bg-red-950 hover:text-red-300' : 'bg-black/85 text-gray-300 border border-gray-500 hover:border-xBlue hover:text-xBlue'}"
+                        >
+                            ${isOwned ? '✓' : '+'}
+                        </button>
+
+                        <div class="w-full h-full relative">
+                            ${imageHtml}
+                        </div>
+
+                        ${bottomBar}
+                    </div>
+
+                    <!-- Member / Position Label Underneath Card (Vocal, Dance, Rhythm / Member Names) -->
+                    <span class="mt-2 text-xs sm:text-sm font-bold text-center leading-tight line-clamp-1 ${isOwned ? 'x-text-primary' : 'x-text-secondary'}">
+                        ${escapeHtml(card.member)}
+                    </span>
+                </div>
+            `;
+        }
+
+        function quickToggleCard(event, themeId, cardIndex) {
+            event.stopPropagation();
+            const theme = state.themes.find(t => t.id === themeId);
+            if (!theme) return;
+
+            const card = theme.cards[cardIndex];
+            if (card.grade === 'NONE') {
+                card.grade = 'R';
+                card.rLevel = 1;
+                showToast(`Obtained ${card.member} (R1)!`);
+            } else {
+                card.grade = 'NONE';
+                card.rLevel = 1;
+                showToast(`Set ${card.member} back to Grey`);
+            }
+
+            saveToStorage();
+            refreshAll();
+        }
+
+        // =====================================================================
+        // 5. CARD DETAIL EDITOR MODAL (GRADE, R-LEVEL, WISHLIST, IMAGE)
+        // =====================================================================
+        function openCardEditorModal(themeId, cardIndex) {
+            const theme = state.themes.find(t => t.id === themeId);
+            if (!theme) return;
+            const card = theme.cards[cardIndex];
+            const cfg = GAME_CONFIG[theme.game];
+
+            state.editingCard = {
+                themeId,
+                cardIndex,
+                selectedGrade: card.grade || 'NONE',
+                wishlist: !!card.wishlist
+            };
+
+            document.getElementById('modal-card-game-badge').textContent = cfg.shortName;
+            document.getElementById('modal-card-member').textContent = card.member;
+            document.getElementById('modal-card-theme').textContent = `${theme.group} — ${theme.theme}`;
+            document.getElementById('editor-image-url').value = card.imageUrl || '';
+
+            const rLvl = card.rLevel || 1;
+            document.getElementById('editor-r-slider').value = rLvl;
+            document.getElementById('editor-r-level').value = rLvl;
+            document.getElementById('r-level-display').textContent = `R${rLvl}`;
+
+            selectEditorGrade(card.grade || 'NONE');
+            updateEditorWishlistBtn();
+
+            const modal = document.getElementById('card-editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCardEditorModal() {
+            const modal = document.getElementById('card-editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.editingCard = null;
+        }
+
+        function selectEditorGrade(grade) {
+            if (!state.editingCard) return;
+            state.editingCard.selectedGrade = grade;
+
+            document.querySelectorAll('.grade-opt-btn').forEach(btn => {
+                if (btn.dataset.gradeOpt === grade) {
+                    btn.classList.add('ring-2', 'ring-xBlue', 'bg-xBlue/15');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-xBlue', 'bg-xBlue/15');
+                }
+            });
+
+            const rSection = document.getElementById('r-level-section');
+            if (grade === 'R') {
+                rSection.classList.remove('hidden');
+            } else {
+                rSection.classList.add('hidden');
+            }
+        }
+
+        function toggleEditorWishlist() {
+            if (!state.editingCard) return;
+            state.editingCard.wishlist = !state.editingCard.wishlist;
+            updateEditorWishlistBtn();
+        }
+
+        function updateEditorWishlistBtn() {
+            if (!state.editingCard) return;
+            const btn = document.getElementById('editor-wishlist-btn');
+            if (state.editingCard.wishlist) {
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-amber-400 bg-amber-400/20 text-amber-400 transition cursor-pointer';
+                btn.textContent = '★ Wishlisted';
+            } else {
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border x-border x-text-secondary hover:border-amber-400 hover:text-amber-400 transition cursor-pointer';
+                btn.textContent = '☆ Add to Wishlist';
+            }
+        }
+
+        function syncRLevelInput(val) {
+            let num = parseInt(val, 10);
+            if (isNaN(num) || num < 1) num = 1;
+            if (num > 99) num = 99;
+            document.getElementById('editor-r-slider').value = num;
+            document.getElementById('editor-r-level').value = num;
+            document.getElementById('r-level-display').textContent = `R${num}`;
+        }
+
+        function saveCardEditor() {
+            if (!state.editingCard) return;
+            const { themeId, cardIndex, selectedGrade, wishlist } = state.editingCard;
+            const theme = state.themes.find(t => t.id === themeId);
+            if (!theme) return;
+
+            const card = theme.cards[cardIndex];
+            card.grade = selectedGrade;
+            card.wishlist = wishlist;
+            card.rLevel = selectedGrade === 'R' ? (parseInt(document.getElementById('editor-r-level').value, 10) || 1) : 1;
+            card.imageUrl = document.getElementById('editor-image-url').value.trim();
+
+            saveToStorage();
+            closeCardEditorModal();
+            refreshAll();
+            showToast(`Updated ${card.member} (${selectedGrade === 'NONE' ? 'Grey / Not Obtained' : selectedGrade === 'R' ? 'R' + card.rLevel : selectedGrade})`);
+        }
+
+        // =====================================================================
+        // 6. ADD / EDIT THEME MODAL
+        // =====================================================================
+        function openQuickAddChooser() {
+            const modal = document.getElementById('quick-add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuickAddChooser() {
+            const modal = document.getElementById('quick-add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAddThemeModal() {
+            document.getElementById('theme-modal-title').textContent = '+ Add Artist Theme';
+            document.getElementById('edit-theme-id').value = '';
+            document.getElementById('theme-game').value = state.activeGame || 'SMTOWN';
+            document.getElementById('theme-type').value = 'LIMITED';
+            document.getElementById('theme-group').value = state.cardArtistFilter !== 'ALL' ? state.cardArtistFilter : '';
+            document.getElementById('theme-name').value = '';
+            document.getElementById('theme-members').value = '';
+            document.getElementById('theme-initial-grade').value = 'NONE';
+            document.getElementById('initial-grade-wrapper').classList.remove('hidden');
+
+            const modal = document.getElementById('theme-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function applySoloistPreset() {
+            document.getElementById('theme-members').value = 'Vocal, Dance, Rhythm';
+        }
+
+        function openEditThemeModal(themeId) {
+            const theme = state.themes.find(t => t.id === themeId);
+            if (!theme) return;
+
+            document.getElementById('theme-modal-title').textContent = 'Edit Artist Theme';
+            document.getElementById('edit-theme-id').value = theme.id;
+            document.getElementById('theme-game').value = theme.game;
+            document.getElementById('theme-type').value = theme.type;
+            document.getElementById('theme-group').value = theme.group;
+            document.getElementById('theme-name').value = theme.theme;
+            document.getElementById('theme-members').value = theme.cards.map(c => c.member).join(', ');
+            document.getElementById('initial-grade-wrapper').classList.add('hidden');
+
+            const modal = document.getElementById('theme-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeThemeModal() {
+            const modal = document.getElementById('theme-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSaveTheme(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-theme-id').value;
+            const game = document.getElementById('theme-game').value;
+            const type = document.getElementById('theme-type').value;
+            const group = document.getElementById('theme-group').value.trim();
+            const themeName = document.getElementById('theme-name').value.trim();
+            const rawMembers = document.getElementById('theme-members').value;
+            const initialGrade = document.getElementById('theme-initial-grade').value;
+
+            const memberList = rawMembers
+                .split(',')
+                .map(m => m.trim())
+                .filter(Boolean);
+
+            if (memberList.length === 0) {
+                showToast('Please enter at least one member or slot name.', 'error');
+                return;
+            }
+
+            if (editId) {
+                const existing = state.themes.find(t => t.id === editId);
+                if (existing) {
+                    existing.game = game;
+                    existing.type = type;
+                    existing.group = group;
+                    existing.theme = themeName;
+
+                    const oldCardMap = new Map(existing.cards.map(c => [c.member.toLowerCase(), c]));
+                    existing.cards = memberList.map(mName => {
+                        const prev = oldCardMap.get(mName.toLowerCase());
+                        if (prev) return { ...prev, member: mName };
+                        return { member: mName, grade: 'NONE', rLevel: 1, imageUrl: '', wishlist: false };
+                    });
+                    showToast(`Updated "${group} — ${themeName}"`);
+                }
+            } else {
+                const newTheme = {
+                    id: 'theme-' + Date.now(),
+                    game,
+                    group,
+                    theme: themeName,
+                    type,
+                    cards: memberList.map(mName => ({
+                        member: mName,
+                        grade: initialGrade,
+                        rLevel: 1,
+                        imageUrl: '',
+                        wishlist: false
+                    }))
+                };
+                state.themes.unshift(newTheme);
+                showToast(`Posted "${group} — ${themeName}"`);
+            }
+
+            saveToStorage();
+            closeThemeModal();
+            refreshAll();
+        }
+
+        function deleteTheme(themeId) {
+            const target = state.themes.find(t => t.id === themeId);
+            if (!target) return;
+            state.themes = state.themes.filter(t => t.id !== themeId);
+            saveToStorage();
+            refreshAll();
+            showToast(`Deleted "${target.group} — ${target.theme}"`);
+        }
+
+        // =====================================================================
+        // 7. JSON EXPORT / IMPORT & GOOGLE SHEETS CSV SYNC
+        // =====================================================================
+        function exportJSON() {
+            const payload = {
+                app: 'SUPERSTAR TRACKER',
+                exportedAt: new Date().toISOString(),
+                songs: state.songs,
+                themes: state.themes
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `superstar-tracker-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported SUPERSTAR TRACKER JSON backup!');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.themes)) {
+                        state.themes = parsed.themes;
+                        if (Array.isArray(parsed.songs)) state.songs = parsed.songs;
+                        saveToStorage();
+                        refreshAll();
+                        showToast('Imported backup successfully!');
+                    } else {
+                        showToast('Invalid backup JSON file.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Failed to parse JSON file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function openSheetsModal() {
+            const modal = document.getElementById('sheets-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSheetsModal() {
+            const modal = document.getElementById('sheets-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadCSVTemplate() {
+            const headers = 'game,artist,theme,themeType,member,grade,level,imageUrl\n';
+            const rows = [];
+            state.themes.forEach(t => {
+                t.cards.forEach(c => {
+                    rows.push([
+                        t.game,
+                        `"${t.group.replace(/"/g, '""')}"`,
+                        `"${t.theme.replace(/"/g, '""')}"`,
+                        t.type,
+                        `"${c.member.replace(/"/g, '""')}"`,
+                        c.grade || 'NONE',
+                        c.rLevel || 1,
+                        `"${(c.imageUrl || '').replace(/"/g, '""')}"`
+                    ].join(','));
+                });
+            });
+            const blob = new Blob([headers + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'superstar_tracker_template.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Downloaded CSV template!');
+        }
+
+        async function syncFromGoogleSheet() {
+            const urlInput = document.getElementById('google-sheet-url').value.trim();
+            if (!urlInput) {
+                showToast('Please paste a published Google Sheets CSV link.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('sync-sheet-btn');
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Syncing...`;
+            lucide.createIcons();
+
+            try {
+                const res = await fetch(urlInput);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csvText = await res.text();
+                const parsedThemes = parseCSVToThemes(csvText);
+
+                if (parsedThemes.length === 0) {
+                    throw new Error('No valid card rows found in CSV.');
+                }
+
+                state.themes = parsedThemes;
+                localStorage.setItem(SHEET_URL_KEY, urlInput);
+                saveToStorage();
+                refreshAll();
+                closeSheetsModal();
+                showToast(`Synced ${parsedThemes.length} themes from Google Sheets!`);
+            } catch (err) {
+                showToast(`Sync error: ${err.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origText;
+                lucide.createIcons();
+            }
+        }
+
+        function parseCSVToThemes(csvText) {
+            const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+            if (lines.length < 2) return [];
+
+            const themeMap = new Map();
+            for (let i = 1; i < lines.length; i++) {
+                const cols = splitCSVLine(lines[i]);
+                if (cols.length < 5) continue;
+
+                const rawGame = (cols[0] || '').trim().toUpperCase();
+                let game = 'SMTOWN';
+                if (rawGame.includes('JYP')) game = 'JYPNATION';
+                else if (rawGame.includes('STARSHIP') || rawGame === 'SS') game = 'STARSHIP';
+
+                const group = (cols[1] || '').trim();
+                const themeName = (cols[2] || '').trim();
+                const rawType = (cols[3] || 'LIMITED').trim().toUpperCase();
+                const type = ['LIMITED', 'NORMAL', 'EVENT'].includes(rawType) ? rawType : 'LIMITED';
+                const member = (cols[4] || '').trim();
+                const rawGrade = (cols[5] || 'NONE').trim().toUpperCase();
+                const grade = ['NONE', 'C', 'B', 'A', 'S', 'R'].includes(rawGrade) ? rawGrade : 'NONE';
+                const rLevel = Math.min(99, Math.max(1, parseInt(cols[6], 10) || 1));
+                const imageUrl = (cols[7] || '').trim();
+
+                if (!group || !themeName || !member) continue;
+
+                const key = `${game}::${group.toLowerCase()}::${themeName.toLowerCase()}`;
+                if (!themeMap.has(key)) {
+                    themeMap.set(key, {
+                        id: 'sheet-' + themeMap.size + '-' + Date.now(),
+                        game,
+                        group,
+                        theme: themeName,
+                        type,
+                        cards: []
+                    });
+                }
+
+                themeMap.get(key).cards.push({
+                    member,
+                    grade,
+                    rLevel,
+                    imageUrl,
+                    wishlist: false
+                });
+            }
+
+            return Array.from(themeMap.values());
+        }
+
+        function splitCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"' && line[i + 1] === '"') {
+                    current += '"';
+                    i++;
+                } else if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(current);
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current);
+            return result;
+        }
+
+        function getMemberGradient(group, member) {
+            const palettes = [
+                'bg-gradient-to-br from-rose-900 via-pink-800 to-slate-900',
+                'bg-gradient-to-br from-sky-900 via-indigo-800 to-slate-950',
+                'bg-gradient-to-br from-amber-800 via-orange-900 to-stone-950',
+                'bg-gradient-to-br from-purple-900 via-fuchsia-900 to-slate-950',
+                'bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-950',
+                'bg-gradient-to-br from-violet-900 via-indigo-950 to-black'
+            ];
+            const str = `${group}-${member}`;
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return palettes[Math.abs(hash) % palettes.length];
+        }
+    </script>
+</body>
+</html>
