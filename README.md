@@ -1,2 +1,0 @@
-# shupeoshtar
-for me only 
